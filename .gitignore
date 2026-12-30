@@ -1,0 +1,16 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local Python environments and generated files
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+
+# Generated chatbot data and private uploaded documents
+custom_chatbot/chroma_db/
+custom_chatbot/uploads/*.pdf

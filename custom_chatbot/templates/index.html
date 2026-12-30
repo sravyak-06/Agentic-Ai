@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customized AI Chatbot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🤖 Customized AI Chatbot</h1>
+
+        <p>Document + Website RAG Assistant</p>
+
+    </div>
+
+
+    <!-- KNOWLEDGE SECTION -->
+
+    <div class="knowledge-box">
+
+        <h2>Add Knowledge</h2>
+
+
+        <!-- DOCUMENT UPLOAD -->
+
+        <form id="uploadForm">
+
+            <label for="fileInput">
+                Upload Document
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                name="file"
+                accept=".pdf,.docx,.txt"
+                required
+            >
+
+            <button
+                type="submit"
+                class="upload-btn"
+            >
+                Upload Document
+            </button>
+
+        </form>
+
+
+        <div class="divider">
+            OR
+        </div>
+
+
+        <!-- WEBSITE -->
+
+        <label for="website">
+            Add Website
+        </label>
+
+        <div class="website-row">
+
+            <input
+                type="text"
+                id="website"
+                placeholder="https://example.com"
+            >
+
+            <button
+                type="button"
+                onclick="addWebsite()"
+                class="website-btn"
+            >
+                Add Website
+            </button>
+
+        </div>
+
+
+        <div id="status"></div>
+
+    </div>
+
+
+    <!-- CHAT -->
+
+    <div class="chat-container">
+
+
+        <!-- CHAT WINDOW -->
+
+        <div
+            id="chatWindow"
+            class="chat-window"
+        >
+
+            <div class="message bot">
+
+                <div class="avatar">
+                    🤖
+                </div>
+
+                <div class="message-content">
+
+                    Hello! 👋
+
+                    <br><br>
+
+                    Upload a document or add a website,
+                    then ask me a question.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHAT INPUT -->
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="chatQuestion"
+                placeholder="Ask your question..."
+                autocomplete="off"
+                onkeydown="handleEnter(event)"
+            >
+
+            <button
+                onclick="askQuestion()"
+                id="sendButton"
+            >
+                Send
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Exp3 Retrieval Agent",
+			"type": "shell",
+			"command": "Set-Location 'D:\\23A81A05L8\\Agentic AI\\exp3_retrieval_agent'; uv run --python 3.13 retrieval_agent.py",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run exp8 API",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"uvicorn",
+				"exp8.main:app",
+				"--reload"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
